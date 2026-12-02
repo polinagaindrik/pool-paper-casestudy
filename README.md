@@ -12,8 +12,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The code was developed with Python 3.11. To reproduce the exact environment
-used for the paper, install `requirements-lock.txt` instead.
+The code was developed with Python 3.11. `requirements.txt` pins the exact
+versions used to reproduce the paper results.
 
 ## Data
 
