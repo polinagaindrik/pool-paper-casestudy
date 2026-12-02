@@ -54,7 +54,8 @@ def data_calibration_poolpaper(dfs, path="", add_name="", n_cl=4):
     calibr_setup["param_bnds"] = x0_bnds_all + param_ode_bnds
     print("Start optimization...")
     param_opt = calculate_model_params(cost, calibr_setup)[0]
-    fm.output.json_dump({"param_ode": param_opt.astype(list)}, f"Result_calibration{add_name}.json", dir=path)
+    #fm.output.json_dump({"param_ode": param_opt.astype(list)}, f"Result_calibration{add_name}.json", dir=path)  # old name
+    fm.output.json_dump({"param_ode": param_opt.astype(list)}, f"Result_calibration{add_name}_1stepglobal.json", dir=path)
     return param_opt, calibr_setup
 
 

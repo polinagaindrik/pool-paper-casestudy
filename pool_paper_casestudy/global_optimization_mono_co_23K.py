@@ -58,7 +58,8 @@ def data_calibration_poolpaper(dfs, path="", add_name="", n_cl=4):
     x0 = param_opt[:n_cl*len(exps_calibr)]
     param_ode = param_opt[n_cl*len(exps_calibr):]
     param_opt_final = np.concatenate([x0[:n_cl], np.zeros((n_cl)), x0[n_cl:n_cl*len(exps_calibr)],  np.zeros((n_cl)), param_ode])
-    fm.output.json_dump({"param_ode": param_opt_final.astype(list)}, "Result_calibration.json", dir=path)
+    #fm.output.json_dump({"param_ode": param_opt_final.astype(list)}, "Result_calibration.json", dir=path)  # old name
+    fm.output.json_dump({"param_ode": param_opt_final.astype(list)}, f"Result_calibration{add_name}_1stepglobal.json", dir=path)
     return param_opt, calibr_setup
 
 

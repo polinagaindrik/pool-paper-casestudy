@@ -107,7 +107,9 @@ if __name__ == "__main__":
     n_cl = 4
     add_name = '_MM'
 
-    result = fm.output.read_from_json(f"Result_calibration_5exps{add_name}_local.json", dir=path2)
+    #result = fm.output.read_from_json(f"Result_calibration_5exps{add_name}_local.json", dir=path2)  # old name
+    #result = fm.output.read_from_json(f"Result_calibration_5exps{add_name}_finallocal.json", dir=path2)  # re-run of the local optimization; paper uses the paper set
+    result = fm.output.read_from_json(f"Result_calibration_5exps{add_name}_paperset.json", dir=path2)
     param_opt = np.array(result["param_ode"])
     dfs = pd.read_pickle(path2+f'dataframe_poolpaper_all.pkl')
     exps = sorted(list(set([s.split("_")[0] for s in dfs.columns])))

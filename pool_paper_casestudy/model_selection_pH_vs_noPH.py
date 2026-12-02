@@ -21,7 +21,9 @@ if __name__ == "__main__":
 
     # ---- pH-independent model (wo_pH) ----
     path_nopH = "pool_paper_casestudy/out/wo_pH/"
-    NOPH_JSON = "Result_calibration_5exps_MM_local.json"
+    #NOPH_JSON = "Result_calibration_5exps_MM_local.json"  # old name
+    #NOPH_JSON = "Result_calibration_5exps_MM_finallocal.json"  # re-run of the local optimization; paper uses the paper set
+    NOPH_JSON = "Result_calibration_5exps_MM_paperset.json"
 
     dfs_nopH = pd.read_pickle(path_nopH + "dataframe_poolpaper_all.pkl")
     exps_nopH = sorted(list(set([s.split("_")[0] for s in dfs_nopH.columns])))
@@ -54,7 +56,8 @@ if __name__ == "__main__":
 
     #  pH-dependent model 
     path_pH = 'pool_paper_casestudy/out/lininter/lininter_all/'
-    PH_JSON = "Result_calibration_5exps_MM_local.json"
+    #PH_JSON = "Result_calibration_5exps_MM_local.json"  # old name
+    PH_JSON = "Result_calibration_5exps_MM_finallocal.json"
     PH_MODEL_FUNC = ode_model_coculture_withpH_MM 
 
     dfs_pH = pd.read_pickle(path_pH + "dataframe_poolpaper_all.pkl")

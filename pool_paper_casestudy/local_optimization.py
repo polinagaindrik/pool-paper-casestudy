@@ -117,7 +117,8 @@ if __name__ == "__main__":
 
     ## Get params from json (for sequential exps)
     dfs_saved = pd.read_pickle(path2+'dataframe_poolpaper_all.pkl')
-    param_opt = fm.output.read_from_json(f'Result_calibration{add_name}.json', dir=path2)["param_ode"]
+    #param_opt = fm.output.read_from_json(f'Result_calibration{add_name}.json', dir=path2)["param_ode"]  # old name
+    param_opt = fm.output.read_from_json(f'Result_calibration{add_name}_1stepglobal.json', dir=path2)["param_ode"]
 
     ## For all setups: 
     dfs = dfs_saved
@@ -127,7 +128,8 @@ if __name__ == "__main__":
 
     ## Get params from json (for sequential exps)
     dfs_saved = pd.read_pickle(path2+'dataframe_poolpaper_all.pkl')
-    param_opt = fm.output.read_from_json(f'Result_calibration{add_name}.json', dir=path2)["param_ode"]
+    #param_opt = fm.output.read_from_json(f'Result_calibration{add_name}.json', dir=path2)["param_ode"]  # old name
+    param_opt = fm.output.read_from_json(f'Result_calibration{add_name}_1stepglobal.json', dir=path2)["param_ode"]
     exps_saved = sorted(list(set([s.split("_")[0] for s in dfs_saved.columns])))
     n_exps_saved = len(exps_saved)
     
@@ -182,7 +184,8 @@ if __name__ == "__main__":
     )
     param_loc = res.x
     param_to_save = np.concatenate([x0_saved, param_loc]) # for all other exps
-    fm.output.json_dump({"param_ode": param_to_save.astype(list)}, f"Result_calibration{add_name}_local.json", dir=path2)
+    #fm.output.json_dump({"param_ode": param_to_save.astype(list)}, f"Result_calibration{add_name}_local.json", dir=path2)  # old name
+    fm.output.json_dump({"param_ode": param_to_save.astype(list)}, f"Result_calibration{add_name}_finallocal.json", dir=path2)
 
     param_ode = list(param_loc)
     plot_cases_separately(param_to_save , dfs_saved, model, path=path2, add_name=f'{add_name}_localopt')

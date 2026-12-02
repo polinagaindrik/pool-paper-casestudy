@@ -19,7 +19,8 @@ if __name__ == "__main__":
     _, dfs, df_optim2 = get_param_dfs(path, path2)
     fm.plotting.plot_cost_function(df_optim2, path=path2)
 
-    param_opt = fm.output.read_from_json('Result_calibration.json', dir=path2)["param_ode"]
+    #param_opt = fm.output.read_from_json('Result_calibration.json', dir=path2)["param_ode"]  # old name
+    param_opt = fm.output.read_from_json('Result_calibration_mono_MM_withpH_1stepglobal.json', dir=path2)["param_ode"]
     names = ['Ls23K', 'LsCTC494', 'Lm', 'Ls23K-Lm', 'LsCTC494-Lm']
     n_exps = len(names)
     temps = [2.0 for _ in range(len(names))]
